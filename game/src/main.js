@@ -170,7 +170,8 @@ function tickTimers(kart, dt) {
 
 function stepPlayer(dt) {
   const kart = player();
-  const steer = (keys.has('left') ? -1 : 0) + (keys.has('right') ? 1 : 0) + mouseSteer;
+  const steer = Math.max(-1, Math.min(1,
+    (keys.has('left') ? -1 : 0) + (keys.has('right') ? 1 : 0) + mouseSteer));
   const throttle = keys.has('up') || mouseSteer !== 0;
   const braking = keys.has('down');
   const drifting = keys.has('drift') && steer !== 0 && kart.speed > 240 && kart.spin <= 0;
@@ -458,7 +459,8 @@ canvas.addEventListener('pointerdown', e => {
     keys.add('up');
   }
 });
-const releaseMouse = () => { mouseSteer = 0; keys.delete('up'); };
+const releaseMouse = () => { if (mouseSteer !== 0) keys.delete('up'); mouseSteer = 0; };
+window.addEventListener('blur', () => { keys.clear(); mouseSteer = 0; });
 canvas.addEventListener('pointerup', releaseMouse);
 canvas.addEventListener('pointerleave', releaseMouse);
 

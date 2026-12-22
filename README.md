@@ -32,8 +32,8 @@ podium has to be earned.
 
 Static files, no build step:
 
-- Open `game/index.html` in a desktop browser, or
-- `node serve.ts` and visit http://localhost:8080
+- `node serve.ts` and visit http://localhost:8080, or serve `game/`
+  with any static file server and open it in a desktop browser
 
 Add `?selftest=1` to run the built-in proof of the track geometry,
 lap counting, item rules and standings. `?shot=cover|grid|items|finish`
